@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hogyan működik az autód motorja?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#E8EDF1;--ink:#13202B;--mute:#46586A;--panel:#F7FAFC;--steel:#9AA8B3;--steel-d:#6B7B88;--c0:#2F7FBF;--c1:#C98A0C;--c2:#D9472B;--c3:#6F7C86;--line:#C5CFD6;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0E1820;--ink:#E4ECF1;--mute:#9FB0BC;--panel:#16252F;--steel:#5B6C79;--steel-d:#8798A4;--c0:#5AA9E6;--c1:#E8B03A;--c2:#FF6A45;--c3:#98A5AE;--line:#2A3C48;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0E1820;--ink:#E4ECF1;--mute:#9FB0BC;--panel:#16252F;--steel:#5B6C79;--steel-d:#8798A4;--c0:#5AA9E6;--c1:#E8B03A;--c2:#FF6A45;--c3:#98A5AE;--line:#2A3C48;color-scheme:dark}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.6 Barlow,system-ui,-apple-system,"Segoe UI",sans-serif}
+h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;font-weight:700;line-height:1.05;margin:0}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center;padding:40px 0 24px}
+h1{font-size:clamp(40px,6vw,72px);letter-spacing:-.01em}
+.lead{color:var(--mute);max-width:46ch;margin:16px 0 22px}
+.controls{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:18px}
+button{font:500 16px Barlow,system-ui,sans-serif;color:var(--ink);background:var(--panel);border:2px solid var(--steel);border-radius:8px;padding:8px 16px;cursor:pointer}
+button:hover{border-color:var(--ink)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--c0);outline-offset:2px}
+label{font-size:15px;color:var(--mute);display:flex;align-items:center;gap:8px}
+input[type=range]{width:120px;accent-color:var(--c0)}
+.timeline{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.timeline button{border-radius:6px;border:0;border-bottom:6px solid var(--c);padding:10px 6px 8px;font-size:15px;text-align:center;line-height:1.2}
+.timeline button[aria-current="true"]{background:var(--c);color:#fff}
+.timeline .mk{position:absolute;bottom:-12px;width:0;height:0;border:7px solid transparent;border-bottom:9px solid var(--ink);border-top:0;margin-left:-7px;pointer-events:none}
+.read{margin-top:22px;font-size:15px;color:var(--mute)}
+.stage{background:var(--panel);border:2px solid var(--line);border-radius:16px;padding:8px}
+svg{display:block;width:100%;height:auto;max-height:78vh}
+.metal{fill:var(--steel);stroke:var(--steel-d);stroke-width:2}
+.port{fill:var(--bg);stroke:var(--steel-d);stroke-width:2}
+.stem{fill:var(--ink)}
+.pist{fill:var(--steel);stroke:var(--ink);stroke-width:2}
+.rodc{stroke:var(--steel-d);fill:none}
+.fly{fill:var(--steel);stroke:var(--steel-d);stroke-width:3}
+.cw{fill:var(--steel-d)}
+.pin{fill:var(--c2);stroke:var(--ink);stroke-width:2}
+.lb{font:500 13px Barlow,system-ui,sans-serif;fill:var(--mute)}
+section{padding:36px 0}
+h2{font-size:clamp(30px,4vw,44px);margin-bottom:8px}
+.sub{color:var(--mute);max-width:60ch;margin:0 0 24px}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.card{background:var(--panel);border:2px solid var(--line);border-top:8px solid var(--c);border-radius:10px;padding:16px 18px}
+.card.on{border-color:var(--c);box-shadow:0 0 0 3px var(--c)}
+.card h3{font-size:28px;margin-bottom:6px}
+.card p{margin:0 0 8px;font-size:16px;line-height:1.5}
+.card .v{font-size:14px;color:var(--mute)}
+dl{display:grid;grid-template-columns:max-content 1fr;gap:10px 24px;margin:0;max-width:760px}
+dt{font-family:"Barlow Condensed",system-ui,sans-serif;font-weight:700;font-size:24px}
+dd{margin:0;align-self:center}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.facts div{border-left:5px solid var(--steel);padding:4px 0 4px 16px}
+.facts h3{font-size:24px;margin-bottom:6px}
+.facts p{margin:0;font-size:16px}
+footer{padding:20px 0 40px;color:var(--mute);font-size:14px}
+@media (max-width:900px){.hero{grid-template-columns:1fr}.cards{grid-template-columns:1fr 1fr}.facts{grid-template-columns:1fr}}
+@media (max-width:520px){.cards{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<div class="hero">
+<div>
+<h1>Hogyan működik az autód motorja?</h1>
+<p class="lead">A benzinmotor apró robbanásokból csinál forgást. Nézd végig, mi történik egyetlen hengerben, miközben a főtengely két teljes fordulatot tesz meg.</p>
+<div class="controls">
+<button id="play" type="button">Szünet</button>
+<button id="next" type="button">Következő ütem</button>
+<button id="snd" type="button" aria-pressed="false">Hang: ki</button>
+<label>Sebesség <input id="spd" type="range" min="0" max="100" step="1" value="22" aria-label="Animáció sebessége"></label>
+</div>
+<div class="timeline" id="tl"></div>
+<p class="read" id="read"></p>
+</div>
+<div class="stage">
+<svg id="eng" viewBox="0 0 400 480" role="img" aria-label="Egyhengeres négyütemű benzinmotor működő animációja: dugattyú, hajtórúd, főtengely, szelepek és gyújtógyertya">
+<rect id="gas" x="142" y="140" width="116" height="25"/>
+<rect x="134" y="140" width="8" height="196" class="metal"/>
+<rect x="258" y="140" width="8" height="196" class="metal"/>
+<rect x="128" y="92" width="144" height="48" rx="4" class="metal"/>
+<rect x="30" y="98" width="144" height="22" class="port"/>
+<rect x="156" y="98" width="18" height="42" class="port"/>
+<rect x="226" y="98" width="144" height="22" class="port"/>
+<rect x="226" y="98" width="18" height="42" class="port"/>
+<rect x="195" y="48" width="10" height="46" rx="2" class="pist"/>
+<rect x="197.5" y="94" width="5" height="46" class="stem"/>
+<g id="vi"><rect x="163.5" y="100" width="3" height="38" class="stem"/><rect x="153" y="138" width="24" height="4" rx="2" class="stem"/></g>
+<g id="ve"><rect x="233.5" y="100" width="3" height="38" class="stem"/><rect x="223" y="138" width="24" height="4" rx="2" class="stem"/></g>
+<path id="ai" d="M80 103 L96 109 L80 115Z" fill="var(--c0)" opacity="0"/>
+<path id="ae" d="M300 103 L316 109 L300 115Z" fill="var(--c3)" opacity="0"/>
+<circle id="spark" cx="200" cy="146" r="14" fill="#FFF3B0" opacity="0"/>
+<line id="rod" stroke-width="12" stroke-linecap="round" class="rodc"/>
+<g id="pis"><rect x="144" y="165" width="112" height="56" rx="5" class="pist"/><line x1="144" y1="173" x2="256" y2="173" stroke="var(--ink)" stroke-width="2"/><line x1="144" y1="179" x2="256" y2="179" stroke="var(--ink)" stroke-width="2"/><circle cx="200" cy="200" r="7" fill="var(--ink)"/></g>
+<g id="cr"><circle cx="200" cy="400" r="64" class="fly"/><path d="M136 400A64 64 0 0 0 264 400Z" class="cw"/><circle cx="200" cy="400" r="10" fill="var(--ink)"/><circle cx="200" cy="350" r="10" class="pin"/></g>
+<text class="lb" x="30" y="90">szívócső</text>
+<text class="lb" x="370" y="90" text-anchor="end">kipufogócső</text>
+<text class="lb" x="200" y="38" text-anchor="middle">gyújtógyertya</text>
+<text class="lb" x="150" y="86" text-anchor="end">szívószelep</text>
+<text class="lb" x="250" y="86">kipufogószelep</text>
+<text class="lb" x="272" y="250">dugattyú</text>
+<text class="lb" x="272" y="340">hajtórúd</text>
+<text class="lb" x="272" y="448">főtengely és lendkerék</text>
+</svg>
+</div>
+</div>
+
+<section>
+<h2>A négy ütem</h2>
+<p class="sub">Egy teljes ciklus négy dugattyúmozgásból áll. A főtengely közben 720°-ot, vagyis két fordulatot tesz meg.</p>
+<div class="cards" id="cards"></div>
+</section>
+
+<section>
+<h2>A fő alkatrészek</h2>
+<dl>
+<dt>Dugattyú</dt><dd>A hengerben fel-le mozgó „dugó”. Ezt nyomja a táguló gáz.</dd>
+<dt>Hajtórúd</dt><dd>Összeköti a dugattyút a főtengellyel, és az egyenes mozgást forgássá alakítja.</dd>
+<dt>Főtengely</dt><dd>Ez forog, és innen jut tovább az erő a kerekekhez.</dd>
+<dt>Lendkerék</dt><dd>Nehéz tárcsa, amely lendületével átviszi a motort a három ütemen, ahol nincs hajtóerő.</dd>
+<dt>Szelepek</dt><dd>Beengedik a levegő–üzemanyag keveréket, majd kiengedik az égéstermékeket. Zárt állapotban légmentesen zárnak.</dd>
+<dt>Gyújtógyertya</dt><dd>A megfelelő pillanatban szikrát ad, és meggyújtja a sűrített keveréket.</dd>
+</dl>
+</section>
+
+<section>
+<h2>Jó tudni</h2>
+<div class="facts">
+<div><h3>Négy henger, folyamatos erő</h3><p>A legtöbb autóban több henger van, és mindegyik más ütemben dolgozik. Így mindig akad egy, amelyik éppen hajtóerőt ad, és a motor egyenletesen forog.</p></div>
+<div><h3>Dízelmotor gyertya nélkül</h3><p>A dízel ugyanígy négyütemű, de nagyobb mértékben sűrít. A levegő annyira felforrósodik, hogy a befecskendezett gázolaj magától begyullad.</p></div>
+<div><h3>Egy ütem, sok hő</h3><p>Az égés közben a hengerben több száz fokos a hőmérséklet, ezért a motort hűteni és olajozni kell.</p></div>
+</div>
+</section>
+</main>
+<footer class="wrap">Egyszerűsített szemléltető modell: egyetlen henger, a valóságosnál nagyobb méretarányokkal.</footer>
+
+<script>
+(function(){
+var R=50,L=150,CX=200,CY=400,HEAD=140;
+var names=['Szívás','Sűrítés','Munkaütem','Kipufogás'];
+var texts=[
+['A dugattyú lefelé mozog, a szívószelep nyitva. A hengerbe levegő és benzingőz keveréke áramlik.','Szívószelep: nyitva · Kipufogószelep: zárva'],
+['Mindkét szelep zárva. A dugattyú felfelé mozog, és a keveréket nagyjából a tizedére nyomja össze. Nő a nyomás és a hőmérséklet.','Szívószelep: zárva · Kipufogószelep: zárva'],
+['A gyertya szikrája meggyújtja a keveréket. A forró, táguló gáz lefelé nyomja a dugattyút. Ez az egyetlen ütem, amely hajtóerőt ad.','Mindkét szelep zárva'],
+['A kipufogószelep kinyílik, a felfelé mozgó dugattyú kitolja az elégett gázt a kipufogócsőbe. Aztán kezdődik elölről.','Szívószelep: zárva · Kipufogószelep: nyitva']];
+var $=function(s){return document.querySelector(s)};
+var tl=$('#tl'),cards=$('#cards'),btns=[],cs=[];
+for(var i=0;i<4;i++){
+ var b=document.createElement('button');b.type='button';b.textContent=names[i];b.style.setProperty('--c','var(--c'+i+')');
+ (function(i){b.onclick=function(){th=i*180;draw()}})(i);tl.appendChild(b);btns.push(b);
+ var c=document.createElement('div');c.className='card';c.style.setProperty('--c','var(--c'+i+')');
+ c.innerHTML='<h3>'+(i+1)+'. '+names[i]+'</h3><p>'+texts[i][0]+'</p><div class="v">'+texts[i][1]+'</div>';cards.appendChild(c);cs.push(c);
+}
+var mk=document.createElement('div');mk.className='mk';tl.appendChild(mk);
+var th=0,playing=!window.matchMedia('(prefers-reduced-motion: reduce)').matches,speed=1,last=0,lastS=-1;
+var gas=$('#gas'),pis=$('#pis'),rod=$('#rod'),cr=$('#cr'),vi=$('#vi'),ve=$('#ve'),ai=$('#ai'),ae=$('#ae'),sp=$('#spark');
+function draw(){
+ var s=Math.floor(th/180)%4,p=(th%180)/180,r=th*Math.PI/180;
+ var pinY=CY-(R*Math.cos(r)+Math.sqrt(L*L-R*R*Math.pow(Math.sin(r),2)));
+ var px=CX+R*Math.sin(r),py=CY-R*Math.cos(r);
+ pis.setAttribute('transform','translate(0,'+(pinY-200)+')');
+ rod.setAttribute('x1',200);rod.setAttribute('y1',pinY);rod.setAttribute('x2',px);rod.setAttribute('y2',py);
+ cr.setAttribute('transform','rotate('+th+' '+CX+' '+CY+')');
+ var crown=pinY-35;gas.setAttribute('y',HEAD);gas.setAttribute('height',Math.max(0,crown-HEAD));
+ var o=[.15+.3*p,.45+.45*p,.95-.55*p,.55-.3*p][s];
+ gas.style.fill='var(--c'+s+')';gas.style.opacity=o;
+ var lift=Math.sin(Math.PI*p)*10;
+ vi.setAttribute('transform','translate(0,'+(s==0?lift:0)+')');
+ ve.setAttribute('transform','translate(0,'+(s==3?lift:0)+')');
+ ai.setAttribute('opacity',s==0?Math.sin(Math.PI*p):0);
+ ae.setAttribute('opacity',s==3?Math.sin(Math.PI*p):0);
+ sp.setAttribute('opacity',(th>=360&&th<395)?1-(th-360)/35:0);
+ mk.style.left=(th/720*100)+'%';
+ if(s!==lastS){lastS=s;for(var i=0;i<4;i++){cs[i].classList.toggle('on',i===s);if(i===s)btns[i].setAttribute('aria-current','true');else btns[i].removeAttribute('aria-current')}}
+ $('#read').textContent='Főtengely: '+Math.round(th)+'° / 720° · '+(s+1)+'. ütem: '+names[s]+' · kb. '+Math.round(speed*15)+' ford./perc';fx(playing?SW:0);
+}
+function loop(t){
+ var dt=Math.min(.05,(t-last)/1000);last=t;
+ if(playing){var prev=th;SW=dt*speed*90;th=(th+SW)%720;if(prev<360&&th>=360&&speed<24)boom();draw()}shake();updHum();
+ requestAnimationFrame(loop);
+}
+var pb=$('#play');
+function lab(){pb.textContent=playing?'Szünet':'Indítás'}
+pb.onclick=function(){playing=!playing;lab()};
+$('#next').onclick=function(){th=((Math.floor(th/180)+1)%4)*180;draw()};
+var ac=null,snd=false;
+function boom(){if(!snd||!ac)return;var t=ac.currentTime,n=Math.floor(ac.sampleRate*.6),buf=ac.createBuffer(1,n,ac.sampleRate),d=buf.getChannelData(0);for(var i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,3);var src=ac.createBufferSource();src.buffer=buf;var f=ac.createBiquadFilter();f.type='lowpass';f.frequency.setValueAtTime(2200,t);f.frequency.exponentialRampToValueAtTime(150,t+.5);var g=ac.createGain();g.gain.setValueAtTime(.9,t);g.gain.exponentialRampToValueAtTime(.001,t+.6);src.connect(f);f.connect(g);g.connect(ac.destination);src.start(t);var o=ac.createOscillator(),og=ac.createGain();o.frequency.setValueAtTime(140,t);o.frequency.exponentialRampToValueAtTime(35,t+.35);og.gain.setValueAtTime(.8,t);og.gain.exponentialRampToValueAtTime(.001,t+.4);o.connect(og);og.connect(ac.destination);o.start(t);o.stop(t+.45)}
+var sb=$('#snd');
+sb.onclick=function(){try{if(!ac)ac=new (window.AudioContext||window.webkitAudioContext)();if(!hum)mkHum();if(ac.state==='suspended')ac.resume();snd=!snd;sb.textContent='Hang: '+(snd?'be':'ki');sb.setAttribute('aria-pressed',snd);if(snd)boom()}catch(e){}};
+var hum=null,h2,hf,hg,E=$('#eng');
+function mkHum(){hum=ac.createOscillator();h2=ac.createOscillator();hum.type='sawtooth';h2.type='sawtooth';hf=ac.createBiquadFilter();hf.type='lowpass';hg=ac.createGain();hg.gain.value=0;hum.connect(hf);h2.connect(hf);hf.connect(hg);hg.connect(ac.destination);hum.start();h2.start()}
+function updHum(){if(!hum)return;var r=speed*15,t=ac.currentTime,g=(snd&&playing)?Math.min(.35,Math.max(0,(r-300)/1500)):0,f=Math.max(2,r/120);hg.gain.setTargetAtTime(g,t,.08);hum.frequency.setTargetAtTime(f,t,.08);h2.frequency.setTargetAtTime(f*2,t,.08);hf.frequency.setTargetAtTime(150+r*.6,t,.08)}
+function shake(){var a=Math.min(2.5,Math.max(0,(speed*15-300)/800));E.style.transform=(playing&&a>0)?'translate('+((Math.random()-.5)*2*a)+'px,'+((Math.random()-.5)*2*a)+'px)':''}
+$('#spd').oninput=function(){speed=0.2*Math.pow(1000,this.value/100);draw()};
+var SW=0,NG=11,G=[];
+function place(a,rd,ps,cw){var r=a*Math.PI/180,pinY=CY-(R*Math.cos(r)+Math.sqrt(L*L-R*R*Math.pow(Math.sin(r),2))),px=CX+R*Math.sin(r),py=CY-R*Math.cos(r);ps.setAttribute('transform','translate(0,'+(pinY-200)+')');rd.setAttribute('x1',200);rd.setAttribute('y1',pinY);rd.setAttribute('x2',px);rd.setAttribute('y2',py);cw.setAttribute('transform','rotate('+a+' '+CX+' '+CY+')')}
+for(var gi=0;gi<NG;gi++){var gg=document.createElementNS('http://www.w3.org/2000/svg','g'),ga=rod.cloneNode(true),gb=pis.cloneNode(true),gc=cr.cloneNode(true);ga.removeAttribute('id');gb.removeAttribute('id');gc.removeAttribute('id');gg.appendChild(ga);gg.appendChild(gb);gg.appendChild(gc);gg.style.display='none';cr.parentNode.insertBefore(gg,cr.nextSibling);G.push({g:gg,a:ga,b:gb,c:gc})}
+function fx(sw){
+ if(sw<12){for(var i=0;i<NG;i++)G[i].g.style.display='none';rod.removeAttribute('opacity');pis.removeAttribute('opacity');cr.removeAttribute('opacity');return}
+ var span=Math.min(sw,720),K=Math.min(NG+1,Math.ceil(span/12)+1),op=Math.max(.25,Math.pow(1/K,.6));
+ for(var i=0;i<NG;i++){var q=G[i];if(i+1<K){place((((th-(i+1)*span/K)%720)+720)%720,q.a,q.b,q.c);q.g.style.display='';q.g.setAttribute('opacity',op)}else q.g.style.display='none'}
+ rod.setAttribute('opacity',op);pis.setAttribute('opacity',op);cr.setAttribute('opacity',op);
+ gas.setAttribute('height',75);gas.style.fill='var(--c2)';gas.style.opacity=.28;
+ vi.setAttribute('transform','translate(0,5)');ve.setAttribute('transform','translate(0,5)');ai.setAttribute('opacity',.4);ae.setAttribute('opacity',.4);sp.setAttribute('opacity',0);
+ for(var j=0;j<4;j++){cs[j].classList.remove('on');btns[j].removeAttribute('aria-current')}lastS=-2;
+ $('#read').textContent='Főtengely: kb. '+Math.round(speed*15)+' ford./perc. Ilyen gyorsan a szem már csak elmosódást lát.';
+}
+lab();$('#spd').oninput.call($('#spd'));requestAnimationFrame(function(t){last=t;loop(t)});
+})();
+</script>
+</body>
+</html>
