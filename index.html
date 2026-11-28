@@ -181,7 +181,7 @@ function draw(){
 }
 function loop(t){
  var dt=Math.min(.05,(t-last)/1000);last=t;
- if(playing){var prev=th;SW=dt*speed*90;th=(th+SW)%720;if(prev<360&&th>=360&&speed<24)boom();draw()}shake();updHum();
+ if(playing){var prev=th;SW=dt*speed*90;th=(th+SW)%720;if(prev<360&&th>=360&&speed<40)boom();draw()}shake();updHum();
  requestAnimationFrame(loop);
 }
 var pb=$('#play');
@@ -189,12 +189,13 @@ function lab(){pb.textContent=playing?'Szünet':'Indítás'}
 pb.onclick=function(){playing=!playing;lab()};
 $('#next').onclick=function(){th=((Math.floor(th/180)+1)%4)*180;draw()};
 var ac=null,snd=false;
-function boom(){if(!snd||!ac)return;var t=ac.currentTime,n=Math.floor(ac.sampleRate*.6),buf=ac.createBuffer(1,n,ac.sampleRate),d=buf.getChannelData(0);for(var i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,3);var src=ac.createBufferSource();src.buffer=buf;var f=ac.createBiquadFilter();f.type='lowpass';f.frequency.setValueAtTime(2200,t);f.frequency.exponentialRampToValueAtTime(150,t+.5);var g=ac.createGain();g.gain.setValueAtTime(.9,t);g.gain.exponentialRampToValueAtTime(.001,t+.6);src.connect(f);f.connect(g);g.connect(ac.destination);src.start(t);var o=ac.createOscillator(),og=ac.createGain();o.frequency.setValueAtTime(140,t);o.frequency.exponentialRampToValueAtTime(35,t+.35);og.gain.setValueAtTime(.8,t);og.gain.exponentialRampToValueAtTime(.001,t+.4);o.connect(og);og.connect(ac.destination);o.start(t);o.stop(t+.45)}
+function boomOld(){if(!snd||!ac)return;var t=ac.currentTime,n=Math.floor(ac.sampleRate*.6),buf=ac.createBuffer(1,n,ac.sampleRate),d=buf.getChannelData(0);for(var i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,3);var src=ac.createBufferSource();src.buffer=buf;var f=ac.createBiquadFilter();f.type='lowpass';f.frequency.setValueAtTime(2200,t);f.frequency.exponentialRampToValueAtTime(150,t+.5);var g=ac.createGain();g.gain.setValueAtTime(.9,t);g.gain.exponentialRampToValueAtTime(.001,t+.6);src.connect(f);f.connect(g);g.connect(ac.destination);src.start(t);var o=ac.createOscillator(),og=ac.createGain();o.frequency.setValueAtTime(140,t);o.frequency.exponentialRampToValueAtTime(35,t+.35);og.gain.setValueAtTime(.8,t);og.gain.exponentialRampToValueAtTime(.001,t+.4);o.connect(og);og.connect(ac.destination);o.start(t);o.stop(t+.45)}
 var sb=$('#snd');
 sb.onclick=function(){try{if(!ac)ac=new (window.AudioContext||window.webkitAudioContext)();if(!hum)mkHum();if(ac.state==='suspended')ac.resume();snd=!snd;sb.textContent='Hang: '+(snd?'be':'ki');sb.setAttribute('aria-pressed',snd);if(snd)boom()}catch(e){}};
+function boom(){if(!snd||!ac)return;var r=speed*15,k=Math.min(1,Math.max(.25,(600-r)/300)),t=ac.currentTime,f=ac.createBiquadFilter(),g=ac.createGain(),a=ac.createOscillator(),b=ac.createOscillator();a.type='sawtooth';b.type='sawtooth';a.frequency.setValueAtTime(28,t);b.frequency.setValueAtTime(56,t);f.type='lowpass';f.frequency.setValueAtTime(1200,t);f.frequency.exponentialRampToValueAtTime(400,t+.22);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.7*k,t+.01);g.gain.exponentialRampToValueAtTime(.001,t+.28);a.connect(f);b.connect(f);f.connect(g);g.connect(ac.destination);a.start(t);b.start(t);a.stop(t+.3);b.stop(t+.3)}
 var hum=null,h2,hf,hg,E=$('#eng');
 function mkHum(){hum=ac.createOscillator();h2=ac.createOscillator();hum.type='sawtooth';h2.type='sawtooth';hf=ac.createBiquadFilter();hf.type='lowpass';hg=ac.createGain();hg.gain.value=0;hum.connect(hf);h2.connect(hf);hf.connect(hg);hg.connect(ac.destination);hum.start();h2.start()}
-function updHum(){if(!hum)return;var r=speed*15,t=ac.currentTime,g=(snd&&playing)?Math.min(.35,Math.max(0,(r-300)/1500)):0,f=Math.max(2,r/120);hg.gain.setTargetAtTime(g,t,.08);hum.frequency.setTargetAtTime(f,t,.08);h2.frequency.setTargetAtTime(f*2,t,.08);hf.frequency.setTargetAtTime(150+r*.6,t,.08)}
+function updHum(){if(!hum)return;var r=speed*15,t=ac.currentTime,g=(snd&&playing)?Math.min(.35,Math.max(0,(r-300)/900)):0,f=Math.max(2,r/120);hg.gain.setTargetAtTime(g,t,.08);hum.frequency.setTargetAtTime(f,t,.08);h2.frequency.setTargetAtTime(f*2,t,.08);hf.frequency.setTargetAtTime(150+r*.6,t,.08)}
 function shake(){var a=Math.min(2.5,Math.max(0,(speed*15-300)/800));E.style.transform=(playing&&a>0)?'translate('+((Math.random()-.5)*2*a)+'px,'+((Math.random()-.5)*2*a)+'px)':''}
 $('#spd').oninput=function(){speed=0.2*Math.pow(1000,this.value/100);draw()};
 var SW=0,NG=11,G=[];
